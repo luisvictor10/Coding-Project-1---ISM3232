@@ -1,0 +1,270 @@
+/* ============================================================
+   USF Feedback Form — style.css
+   Author: Luis Victor Buriti | luisvictor@usf.edu
+   USF Colors: Green #006747 | Gold #CFC493
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap');
+
+/* ---------- General Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Open Sans', Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background-color: #006747;
+  color: white;
+  padding: 20px 40px;
+}
+
+.usf-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bull-icon {
+  font-size: 2rem;
+}
+
+.site-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.3rem;
+  color: white;
+}
+
+.site-sub {
+  font-size: 0.85rem;
+  color: #CFC493;
+  margin-top: 3px;
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+  flex: 1;
+  max-width: 800px;
+  width: 100%;
+  margin: 36px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ---------- Form Card ---------- */
+.form-card {
+  background: white;
+  border: 1px solid #ccc;
+  border-top: 4px solid #006747;
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.4rem;
+  color: #006747;
+  margin-bottom: 8px;
+}
+
+.form-desc {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+/* ---------- Fields ---------- */
+.fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #004d35;
+  display: flex;
+  justify-content: space-between;
+}
+
+.char-count {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #999;
+}
+
+.char-count.near-limit { color: #e67e22; }
+.char-count.at-limit   { color: #c0392b; font-weight: 600; }
+
+.field-input {
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 0.93rem;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-input:focus {
+  border-color: #006747;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0, 103, 71, 0.1);
+}
+
+.field-input.input-error {
+  border-color: #c0392b;
+  background: #fff5f5;
+}
+
+.field-input.input-valid {
+  border-color: #006747;
+  background: #f0f9f5;
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+/* ---------- Validation Messages ---------- */
+.validation-msg {
+  font-size: 0.8rem;
+  color: #c0392b;
+  font-style: italic;
+  min-height: 1em;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip-box {
+  position: fixed;
+  background-color: #004d35;
+  color: white;
+  font-size: 0.8rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  max-width: 240px;
+  pointer-events: none;
+  z-index: 999;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip-box.hidden {
+  display: none;
+}
+
+/* ---------- Submit Button ---------- */
+.submit-btn {
+  margin-top: 24px;
+  padding: 12px 28px;
+  background-color: #006747;
+  color: white;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+  background-color: #004d35;
+}
+
+/* ---------- Feedback Section ---------- */
+.feedback-section {
+  background: white;
+  border: 1px solid #ccc;
+  border-top: 4px solid #CFC493;
+  border-radius: 8px;
+  padding: 28px 32px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.feedback-heading {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.15rem;
+  color: #006747;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.feedback-empty {
+  color: #999;
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* ---------- Feedback Entry Cards ---------- */
+.feedback-entry {
+  background: #f0f9f5;
+  border-left: 4px solid #006747;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  animation: slideIn 0.3s ease;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.entry-name      { font-weight: 600; font-size: 0.95rem; color: #004d35; }
+.entry-email     { font-size: 0.8rem; color: #666; }
+.entry-timestamp { font-size: 0.75rem; color: #999; font-style: italic; }
+.entry-comment   { font-size: 0.9rem; line-height: 1.6; color: #1a1a1a; white-space: pre-wrap; }
+
+/* ---------- Animation ---------- */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background-color: #004d35;
+  color: #CFC493;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 0.8rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .header            { padding: 14px 20px; }
+  .form-card,
+  .feedback-section  { padding: 20px; }
+  .site-title        { font-size: 1.05rem; }
+}

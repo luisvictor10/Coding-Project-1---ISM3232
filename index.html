@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USF Feedback Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-wrapper" id="page-wrapper">
+
+    <header class="header">
+      <div class="usf-logo-area">
+        <div class="bull-icon">🤘</div>
+        <div>
+          <h1 class="site-title">University of South Florida</h1>
+          <p class="site-sub">Student Feedback Portal</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- FORM CARD -->
+      <section class="form-card" id="form-card">
+        <h2 class="form-title">Submit Your Feedback</h2>
+        <p class="form-desc">
+          We value your thoughts! Fill out the form below and your feedback
+          will be displayed on this page.
+        </p>
+
+        <!-- Tooltip box -->
+        <div class="tooltip-box hidden" id="tooltip-box"></div>
+
+        <!-- Delegated event listener targets this container -->
+        <div class="fields-container" id="fields-container">
+
+          <!-- Name -->
+          <div
+            class="field-group"
+            data-tooltip="Enter your full legal name as it appears on your USF ID."
+          >
+            <label class="field-label" for="name">
+              Full Name
+              <span class="char-count" id="name-count">0 / 60</span>
+            </label>
+            <input
+              class="field-input"
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Luis Victor Buriti"
+              maxlength="60"
+              autocomplete="off"
+            />
+            <span class="validation-msg" id="name-error"></span>
+          </div>
+
+          <!-- Email -->
+          <div
+            class="field-group"
+            data-tooltip="Use your official USF email address (@usf.edu)."
+          >
+            <label class="field-label" for="email">
+              USF Email
+              <span class="char-count" id="email-count">0 / 80</span>
+            </label>
+            <input
+              class="field-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g. luisvictor@usf.edu"
+              maxlength="80"
+              autocomplete="off"
+            />
+            <span class="validation-msg" id="email-error"></span>
+          </div>
+
+          <!-- Comments -->
+          <div
+            class="field-group"
+            data-tooltip="Share your experience, suggestions, or any questions you have."
+          >
+            <label class="field-label" for="comments">
+              Comments
+              <span class="char-count" id="comments-count">0 / 500</span>
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="comments"
+              name="comments"
+              placeholder="Tell us what's on your mind…"
+              maxlength="500"
+              rows="5"
+            ></textarea>
+            <span class="validation-msg" id="comments-error"></span>
+          </div>
+
+        </div>
+        <!-- end fields-container -->
+
+        <button class="submit-btn" id="submit-btn" type="button">
+          Submit Feedback
+        </button>
+
+      </section>
+      <!-- end form-card -->
+
+      <!-- FEEDBACK DISPLAY -->
+      <section class="feedback-section">
+        <h2 class="feedback-heading">📋 Submitted Feedback</h2>
+        <div id="feedback-display">
+          <p class="feedback-empty">No feedback submitted yet. Be the first!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 University of South Florida &nbsp;|&nbsp; Luis Victor Buriti &nbsp;|&nbsp; luisvictor@usf.edu</p>
+    </footer>
+
+  </div>
+
+  <script src="cp_1.js"></script>
+</body>
+</html>
